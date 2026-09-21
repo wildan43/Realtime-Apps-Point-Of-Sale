@@ -8,8 +8,17 @@ const nextConfig: NextConfig = {
   },
   devIndicators: false,
   images: {
-    domains: ["https://ajmxojczwjoymbflrzni.supabase.co"],
+    domains: [
+      "https://ajmxojczwjoymbflrzni.storage.supabase.co",
+      "https://ajmxojczwjoymbflrzni.supabase.co",
+    ],
     remotePatterns: [
+      {
+        protocol: "https",
+        hostname: "ajmxojczwjoymbflrzni.storage.supabase.co",
+        port: "",
+        pathname: "/**",
+      },
       {
         protocol: "https",
         hostname: "ajmxojczwjoymbflrzni.supabase.co",
