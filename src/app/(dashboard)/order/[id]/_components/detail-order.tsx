@@ -11,17 +11,19 @@ import Image from "next/image";
 import Link from "next/link";
 import { useMemo } from "react";
 import { toast } from "sonner";
+import Summary from "./summary";
 
 export default function DetailOrder({ id }: { id: string }) {
   const supabase = createClient();
   const { currentPage, currentLimit, handleChangePage, handleChangeLimit } =
     useDataTable();
+
   const { data: order } = useQuery({
     queryKey: ["order", id],
     queryFn: async () => {
       const result = await supabase
         .from("orders")
-        .select("id, customer_name, tables (name, id)")
+        .select("id, customer_name, status, payment_url, tables (name, id)")
         .eq("order_id", id)
         .single();
 
@@ -40,12 +42,12 @@ export default function DetailOrder({ id }: { id: string }) {
     queryFn: async () => {
       const result = await supabase
         .from("orders_menus")
-        .select("*, menus (id, name, image_url, price )", { count: "exact" })
+        .select("*, menus (id, name, image_url, price)", { count: "exact" })
         .eq("order_id", order?.id)
         .order("status");
 
       if (result.error)
-        toast.error("Get Order Menu data failed", {
+        toast.error("Get order menu data failed", {
           description: result.error.message,
         });
 
@@ -68,7 +70,7 @@ export default function DetailOrder({ id }: { id: string }) {
           />
           <div className="flex flex-col">
             {item.menus.name} x {item.quantity}
-            <span className="text-xs text-mute-foreground">
+            <span className="text-xs text-muted-foreground">
               {item.notes || "No Notes"}
             </span>
           </div>
@@ -76,7 +78,7 @@ export default function DetailOrder({ id }: { id: string }) {
         <div>{convertIDR(item.menus.price * item.quantity)}</div>,
         <div
           className={cn("px-2 py-1 rounded-full text-white w-fit capitalize", {
-            "bg-grey-500": item.status === "pending",
+            "bg-gray-500": item.status === "pending",
             "bg-yellow-500": item.status === "process",
             "bg-blue-500": item.status === "ready",
             "bg-green-500": item.status === "serve",
@@ -97,26 +99,30 @@ export default function DetailOrder({ id }: { id: string }) {
 
   return (
     <div className="w-full space-y-4">
-      <div className="w-full">
-        <div className="flex items-center justify-between gap-4 w-full">
-          <h1 className="text-2xl font-bold">Detail Order</h1>
-          <Link href="">
-            <Button>Add Order Item</Button>
-          </Link>
+      <div className="flex items-center justify-between gap-4 w-full">
+        <h1 className="text-2xl font-bold">Detail Order</h1>
+        <Link href="">
+          <Button>Add Order Item</Button>
+        </Link>
+      </div>
+      <div className="flex flex-col lg:flex-row gap-4 w-full">
+        <div className="lg:w-2/3">
+          <DataTable
+            header={HEADER_TABLE_DETAIL_ORDER}
+            data={filteredData}
+            isLoading={isLoadingOrderMenu}
+            totalPages={totalPages}
+            currentPage={currentPage}
+            currentLimit={currentLimit}
+            onChangePage={handleChangePage}
+            onChangeLimit={handleChangeLimit}
+          />
         </div>
-        <div className="flex flex-col lg:flex-row gap-4 w-full">
-          <div className="lg:w-2/3"></div>
+        <div className="lg:w-1/3">
+          {order && (
+            <Summary order={order} orderMenu={orderMenu?.data} id={id} />
+          )}
         </div>
-        <DataTable
-          header={HEADER_TABLE_DETAIL_ORDER}
-          data={filteredData}
-          isLoading={isLoadingOrderMenu}
-          totalPages={totalPages}
-          currentPage={currentPage}
-          currentLimit={currentLimit}
-          onChangePage={handleChangePage}
-          onChangeLimit={handleChangeLimit}
-        />
       </div>
     </div>
   );
