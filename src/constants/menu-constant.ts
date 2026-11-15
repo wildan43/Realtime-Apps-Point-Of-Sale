@@ -9,16 +9,32 @@ export const HEADER_TABLE_MENU = [
 
 export const CATEGORY_LIST = [
   {
-    value: "beverages",
-    label: "Beverages",
+    value: "packages",
+    label: "Packages",
+  },
+  {
+    value: "starters",
+    label: "Starters",
   },
   {
     value: "mains",
     label: "Mains",
   },
   {
-    value: "dessert",
-    label: "Dessert",
+    value: "sides",
+    label: "Sides",
+  },
+  {
+    value: "desserts",
+    label: "Desserts",
+  },
+  {
+    value: "beverages",
+    label: "Beverages",
+  },
+  {
+    value: "coffee",
+    label: "Coffee",
   },
 ];
 

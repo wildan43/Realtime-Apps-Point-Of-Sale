@@ -48,6 +48,14 @@ export const FILTER_MENU = [
     label: "All",
   },
   {
+    value: "packages",
+    label: "Packages",
+  },
+  {
+    value: "starters",
+    label: "Starters",
+  },
+  {
     value: "mains",
     label: "Mains",
   },
@@ -62,5 +70,9 @@ export const FILTER_MENU = [
   {
     value: "beverages",
     label: "Beverages",
+  },
+  {
+    value: "coffee",
+    label: "Coffee",
   },
 ];
