@@ -19,6 +19,7 @@ export default function CardMenu({
         alt={menu.name}
         width={400}
         height={400}
+        unoptimized
         className="w-full object-cover rounded-t-lg"
       />
       <CardContent className="px-4 py-2">

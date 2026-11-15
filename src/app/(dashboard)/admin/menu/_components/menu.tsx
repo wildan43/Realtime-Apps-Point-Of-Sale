@@ -78,6 +78,7 @@ export default function MenuManagement() {
             alt={menu.name}
             width={40}
             height={40}
+            unoptimized
             className="rounded"
           />
           {menu.name}

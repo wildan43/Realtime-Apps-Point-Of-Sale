@@ -111,6 +111,7 @@ export default function DetailOrder({ id }: { id: string }) {
             alt={item.menus.name}
             width={40}
             height={40}
+            unoptimized
             className="rounded"
           />
           <div className="flex flex-col">

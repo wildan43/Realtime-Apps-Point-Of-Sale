@@ -72,6 +72,7 @@ export default function CartSection({
                       alt={item.menu.name}
                       width={30}
                       height={30}
+                      unoptimized
                       className="rounded"
                     />
                     <div>
