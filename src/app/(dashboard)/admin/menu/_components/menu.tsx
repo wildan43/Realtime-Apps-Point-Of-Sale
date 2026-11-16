@@ -135,13 +135,13 @@ export default function MenuManagement() {
         />,
       ];
     });
-  }, [menus, currentLimit, currentPage]);
+  }, [menus]);
 
   const totalPages = useMemo(() => {
     return menus && menus.count !== null
       ? Math.ceil(menus.count / currentLimit)
       : 0;
-  }, [menus, currentLimit]);
+  }, [menus]);
 
   return (
     <div className="w-full">
