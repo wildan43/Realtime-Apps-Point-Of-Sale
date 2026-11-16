@@ -101,13 +101,13 @@ export default function UserManagement() {
         />,
       ];
     });
-  }, [currentLimit, currentPage, users]);
+  }, [users]);
 
   const totalPages = useMemo(() => {
     return users && users.count !== null
       ? Math.ceil(users.count / currentLimit)
       : 0;
-  }, [currentLimit, users]);
+  }, [users]);
 
   return (
     <div className="w-full">
