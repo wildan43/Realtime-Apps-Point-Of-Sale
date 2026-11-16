@@ -68,7 +68,7 @@ export default function DialogUpdateUser({
       handleChangeAction?.(false);
       refetch();
     }
-  }, [updateUserState]);
+  }, [form, handleChangeAction, refetch, updateUserState]);
 
   useEffect(() => {
     if (currentData) {
@@ -80,7 +80,7 @@ export default function DialogUpdateUser({
         displayUrl: currentData.avatar_url as string,
       });
     }
-  }, [currentData]);
+  }, [currentData, form]);
 
   return (
     <Dialog open={open} onOpenChange={handleChangeAction}>

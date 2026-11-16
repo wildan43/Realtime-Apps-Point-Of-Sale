@@ -40,7 +40,7 @@ export default function DialogDeleteUser({
       handleChangeAction?.(false);
       refetch();
     }
-  }, [deleteUserState]);
+  }, [deleteUserState, handleChangeAction, refetch]);
 
   return (
     <DialogDelete
