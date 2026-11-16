@@ -12,6 +12,7 @@ import { Ban, Link2Icon, ScrollText } from "lucide-react";
 import {
   startTransition,
   useActionState,
+  useCallback,
   useEffect,
   useMemo,
   useState,
@@ -107,7 +108,7 @@ export default function OrderManagement() {
     return () => {
       supabase.removeChannel(channel);
     };
-  }, []);
+  }, [refetchOrders, refetchTabels, supabase]);
 
   const [selectedAction, setSelectedAction] = useState<{
     data: Table;
@@ -122,30 +123,33 @@ export default function OrderManagement() {
     return orders && orders.count !== null
       ? Math.ceil(orders.count / currentLimit)
       : 0;
-  }, [orders]);
+  }, [orders, currentLimit]);
 
   const [reservedState, reservedAction] = useActionState(
     updateReservation,
     INITIAL_STATE_ACTION,
   );
 
-  const handleReservation = async ({
-    id,
-    table_id,
-    status,
-  }: {
-    id: string;
-    table_id: string;
-    status: string;
-  }) => {
-    const formData = new FormData();
-    Object.entries({ id, table_id, status }).forEach(([Key, value]) => {
-      formData.append(Key, value);
-    });
-    startTransition(() => {
-      reservedAction(formData);
-    });
-  };
+  const handleReservation = useCallback(
+    async ({
+      id,
+      table_id,
+      status,
+    }: {
+      id: string;
+      table_id: string;
+      status: string;
+    }) => {
+      const formData = new FormData();
+      Object.entries({ id, table_id, status }).forEach(([Key, value]) => {
+        formData.append(Key, value);
+      });
+      startTransition(() => {
+        reservedAction(formData);
+      });
+    },
+    [reservedAction],
+  );
 
   useEffect(() => {
     if (reservedState?.status === "error") {
@@ -158,32 +162,35 @@ export default function OrderManagement() {
       toast.success("Update Reservation Success");
       refetchOrders();
     }
-  }, [reservedState]);
+  }, [reservedState, refetchOrders]);
 
-  const reservedActionList = [
-    {
-      label: (
-        <span className="flex items-center gap-2">
-          <Link2Icon />
-          Process
-        </span>
-      ),
-      action: (id: string, table_id: string) => {
-        handleReservation({ id, table_id, status: "process" });
+  const reservedActionList = useMemo(
+    () => [
+      {
+        label: (
+          <span className="flex items-center gap-2">
+            <Link2Icon />
+            Process
+          </span>
+        ),
+        action: (id: string, table_id: string) => {
+          handleReservation({ id, table_id, status: "process" });
+        },
       },
-    },
-    {
-      label: (
-        <span className="flex items-center gap-2">
-          <Ban className="text-red-500" />
-          Canceled
-        </span>
-      ),
-      action: (id: string, table_id: string) => {
-        handleReservation({ id, table_id, status: "canceled" });
+      {
+        label: (
+          <span className="flex items-center gap-2">
+            <Ban className="text-red-500" />
+            Canceled
+          </span>
+        ),
+        action: (id: string, table_id: string) => {
+          handleReservation({ id, table_id, status: "canceled" });
+        },
       },
-    },
-  ];
+    ],
+    [handleReservation],
+  );
 
   const filteredData = useMemo(() => {
     return (orders?.data || []).map((order, index) => {
@@ -231,7 +238,7 @@ export default function OrderManagement() {
         />,
       ];
     });
-  }, [orders]);
+  }, [orders, currentLimit, currentPage, profile.role, reservedActionList]);
 
   return (
     <div className="w-full">
