@@ -120,13 +120,13 @@ export default function TableManagement() {
         />,
       ];
     });
-  }, [tables]);
+  }, [currentLimit, currentPage, tables]);
 
   const totalPages = useMemo(() => {
     return tables && tables.count !== null
       ? Math.ceil(tables.count / currentLimit)
       : 0;
-  }, [tables]);
+  }, [tables, currentLimit]);
 
   return (
     <div className="w-full">

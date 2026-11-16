@@ -39,7 +39,7 @@ export default function DialogDeleteTable({
       handleChangeAction?.(false);
       refetch();
     }
-  }, [deleteTableState]);
+  }, [deleteTableState, handleChangeAction, refetch]);
 
   return (
     <DialogDelete

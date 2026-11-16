@@ -55,7 +55,7 @@ export default function DialogUpdateTable({
       handleChangeAction?.(false);
       refetch();
     }
-  }, [updateTableState]);
+  }, [form, handleChangeAction, refetch, updateTableState]);
 
   useEffect(() => {
     if (currentData) {
@@ -64,7 +64,7 @@ export default function DialogUpdateTable({
       form.setValue("capacity", currentData.capacity.toString());
       form.setValue("status", currentData.status);
     }
-  }, [currentData]);
+  }, [currentData, form]);
 
   return (
     <Dialog open={open} onOpenChange={handleChangeAction}>
