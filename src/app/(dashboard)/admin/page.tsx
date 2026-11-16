@@ -1,9 +1,9 @@
-"use client";
+import Dashboard from "./_components/dashboard";
 
-export default function AdminDasboardPage() {
-  return (
-    <div>
-      <button>Dashboard</button>
-    </div>
-  );
+export const metadata = {
+  title: "WPU Cafe | Dashboard",
+};
+
+export default function DashboardPage() {
+  return <Dashboard />;
 }
