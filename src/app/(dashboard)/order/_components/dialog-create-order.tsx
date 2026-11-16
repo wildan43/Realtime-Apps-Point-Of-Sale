@@ -33,7 +33,6 @@ export default function DialogCreateOrder({
     resolver: zodResolver(orderFormSchema),
     defaultValues: INITIAL_ORDER,
   });
-  const { reset } = form;
 
   const [createOrderState, createOrderAction, isPendingCreateOrder] =
     useActionState(createOrder, INITIAL_STATE_ORDER);
@@ -58,10 +57,10 @@ export default function DialogCreateOrder({
 
     if (createOrderState?.status === "success") {
       toast.success("Create Order Success");
-      reset();
+      form.reset();
       document.querySelector<HTMLButtonElement>('[data-state="open"]')?.click();
     }
-  }, [createOrderState, reset]);
+  }, [createOrderState]);
 
   return (
     <DialogContent className="sm:max-w-[425px] max-h-[90vh]">
