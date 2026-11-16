@@ -41,7 +41,7 @@ export default function DialogDeleteMenu({
       handleChangeAction?.(false);
       refetch();
     }
-  }, [deleteMenuState]);
+  }, [deleteMenuState, handleChangeAction, refetch]);
 
   return (
     <DialogDelete

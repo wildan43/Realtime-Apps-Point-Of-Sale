@@ -64,7 +64,7 @@ export default function DialogUpdateMenu({
       handleChangeAction?.(false);
       refetch();
     }
-  }, [updateMenuState]);
+  }, [form, handleChangeAction, refetch, updateMenuState]);
 
   useEffect(() => {
     if (currentData) {
@@ -80,7 +80,7 @@ export default function DialogUpdateMenu({
         displayUrl: currentData.image_url as string,
       });
     }
-  }, [currentData]);
+  }, [currentData, form]);
 
   return (
     <Dialog open={open} onOpenChange={handleChangeAction}>
