@@ -40,7 +40,9 @@ export default function Dashboard() {
         .maybeSingle();
 
       if (error) throw error;
-      return data ? new Date(data.created_at).getFullYear() : today.getFullYear();
+      return data
+        ? new Date(data.created_at).getFullYear()
+        : today.getFullYear();
     },
   });
 
