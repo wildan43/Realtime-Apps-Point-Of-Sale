@@ -33,7 +33,7 @@ export async function createOrder(
 
   const supabase = await createClient();
 
-  const orderId = `WPUCAFE-${Date.now()}`;
+  const orderId = `DineFlow-${Date.now()}`;
 
   const [orderResult, tableResult] = await Promise.all([
     supabase.from("orders").insert({
