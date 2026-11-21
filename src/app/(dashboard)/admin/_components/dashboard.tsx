@@ -86,7 +86,7 @@ export default function Dashboard() {
       });
 
       return weeklyTotals.map((total, index) => ({
-        name: `Week ${index + 1}`,
+        name: `Minggu ${index + 1}`,
         total,
       }));
     },
@@ -100,7 +100,7 @@ export default function Dashboard() {
   );
   const months = Array.from({ length: 12 }, (_, index) => ({
     value: index + 1,
-    label: new Intl.DateTimeFormat("en-US", { month: "long" }).format(
+    label: new Intl.DateTimeFormat("id-ID", { month: "long" }).format(
       new Date(2000, index, 1),
     ),
   }));
@@ -183,9 +183,8 @@ export default function Dashboard() {
     queryFn: async () => {
       const { data } = await supabase
         .from("orders")
-        .select("id, order_id, customer_name, status, tables(name, id)")
+        .select("id, order_id, customer_name, status, created_at, tables(name, id)")
         .eq("status", "process")
-        .limit(5)
         .order("created_at", { ascending: false });
 
       return data;
@@ -198,55 +197,58 @@ export default function Dashboard() {
         <h1 className="text-2xl font-bold">Dashboard</h1>
       </div>
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-4">
-        <Card>
+        <Card className="relative overflow-hidden border-none bg-gradient-to-br from-[#80A89C] via-[#79A396] to-[#598074] text-white shadow-md shadow-[#79A396]/20">
+          <div className="absolute top-0 right-0 -mt-6 -mr-6 w-28 h-28 rounded-full bg-white/10 blur-xl pointer-events-none" />
           <CardHeader>
-            <CardDescription>Total Revenue</CardDescription>
-            <CardTitle className="text-3xl font-bold">
+            <CardDescription className="font-medium text-white/90">
+              Total Pendapatan
+            </CardDescription>
+            <CardTitle className="text-3xl font-bold text-white">
               {convertIDR(revenue?.totalRevenueThisMonth ?? 0)}
             </CardTitle>
           </CardHeader>
           <CardFooter>
-            <div className="text-muted-foreground text-sm">
-              *Revenue this month
+            <div className="text-white/80 text-sm">
+              *Pendapatan bulan ini
             </div>
           </CardFooter>
         </Card>
         <Card>
           <CardHeader>
-            <CardDescription>Average Revenue</CardDescription>
+            <CardDescription>Rata-rata Pendapatan</CardDescription>
             <CardTitle className="text-3xl font-bold">
               {convertIDR(revenue?.averageRevenueThisMonth ?? 0)}
             </CardTitle>
           </CardHeader>
           <CardFooter>
             <div className="text-muted-foreground text-sm">
-              *Average per day
+              *Rata-rata per hari
             </div>
           </CardFooter>
         </Card>
         <Card>
           <CardHeader>
-            <CardDescription>Total Order</CardDescription>
+            <CardDescription>Total Pesanan</CardDescription>
             <CardTitle className="text-3xl font-bold">
               {totalOrder ?? 0}
             </CardTitle>
           </CardHeader>
           <CardFooter>
             <div className="text-muted-foreground text-sm">
-              *Order settled this month
+              *Pesanan selesai bulan ini
             </div>
           </CardFooter>
         </Card>
         <Card>
           <CardHeader>
-            <CardDescription>Growth Rate</CardDescription>
+            <CardDescription>Tingkat Pertumbuhan</CardDescription>
             <CardTitle className="text-3xl font-bold">
               {revenue?.growthRate ?? 0}%
             </CardTitle>
           </CardHeader>
           <CardFooter>
             <div className="text-muted-foreground text-sm">
-              *Compared to last month
+              *Dibandingkan bulan lalu
             </div>
           </CardFooter>
         </Card>
@@ -255,9 +257,9 @@ export default function Dashboard() {
         <Card className="w-full lg:w-2/3">
           <CardHeader className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <div>
-              <CardTitle>Transactions per Week</CardTitle>
+              <CardTitle>Transaksi per Minggu</CardTitle>
               <CardDescription>
-                Number of settled transactions per week for the selected month
+                Jumlah transaksi selesai per minggu untuk bulan yang dipilih
               </CardDescription>
             </div>
             <div className="flex gap-3">
@@ -266,7 +268,7 @@ export default function Dashboard() {
                   id="transaction-month-label"
                   className="text-xs text-muted-foreground"
                 >
-                  Month
+                  Bulan
                 </span>
                 <Select
                   value={selectedMonth.toString()}
@@ -295,7 +297,7 @@ export default function Dashboard() {
                   id="transaction-year-label"
                   className="text-xs text-muted-foreground"
                 >
-                  Year
+                  Tahun
                 </span>
                 <Select
                   value={selectedYear.toString()}
@@ -321,44 +323,80 @@ export default function Dashboard() {
           <div className="w-full h-64 p-6">
             {firstOrderYearError || ordersError ? (
               <p role="alert" className="text-sm text-destructive">
-                Failed to load transaction data.
+                Gagal memuat data transaksi.
               </p>
             ) : (
               <LineCharts data={orders} />
             )}
           </div>
         </Card>
-        <Card className="w-full lg:w-1/3">
-          <CardHeader>
-            <CardTitle>Active Order</CardTitle>
-            <CardDescription>Showing last 5 active orders</CardDescription>
+        <Card className="w-full lg:w-1/3 flex flex-col">
+          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-3">
+            <div>
+              <CardTitle className="text-lg font-bold">Pesanan Aktif</CardTitle>
+              <CardDescription className="text-xs mt-0.5">
+                Semua pesanan yang sedang diproses
+              </CardDescription>
+            </div>
+            {lastOrder && lastOrder.length > 0 && (
+              <span className="px-2.5 py-0.5 text-xs font-semibold rounded-full bg-[#79A396]/15 text-[#52776d] dark:text-[#9ec4b8] border border-[#79A396]/20">
+                {lastOrder.length} pesanan
+              </span>
+            )}
           </CardHeader>
-          <div className="px-6">
-            {lastOrder ? (
-              lastOrder.map((order) => (
-                <div
-                  key={order.id}
-                  className="flex items-center gap-4 justify-between mb-4"
-                >
-                  <div>
-                    <h3 className="font-semibold">{order.customer_name}</h3>
-                    <p className="text-sm text-muted-foreground">
-                      Table:{" "}
-                      {(order.tables as unknown as { name: string }).name}
-                    </p>
-                    <p className="text-sm text-muted-foreground">
-                      Order ID: {order.id}
-                    </p>
+          <div className="px-6 pb-6 space-y-2.5 max-h-[360px] overflow-y-auto">
+            {lastOrder && lastOrder.length > 0 ? (
+              lastOrder.map((order) => {
+                const tableName =
+                  (order.tables as unknown as { name: string })?.name ?? "-";
+                const timeStr = order.created_at
+                  ? new Intl.DateTimeFormat("id-ID", {
+                      hour: "2-digit",
+                      minute: "2-digit",
+                    }).format(new Date(order.created_at))
+                  : null;
+
+                return (
+                  <div
+                    key={order.id}
+                    className="p-3.5 rounded-xl border border-border bg-card hover:bg-[#79A396]/5 hover:border-[#79A396]/50 transition-all duration-200 flex items-center justify-between gap-3 shadow-xs"
+                  >
+                    <div className="min-w-0 flex-1">
+                      <div className="flex items-center gap-2 mb-1">
+                        <h3 className="font-semibold text-sm leading-tight text-foreground truncate">
+                          {order.customer_name}
+                        </h3>
+                        {timeStr && (
+                          <span className="text-[11px] text-muted-foreground shrink-0">
+                            • {timeStr}
+                          </span>
+                        )}
+                      </div>
+                      <div className="flex items-center gap-2 flex-wrap text-xs text-muted-foreground">
+                        <span className="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-medium bg-[#79A396]/15 text-[#4e746a] dark:text-[#9ec4b8]">
+                          Meja {tableName}
+                        </span>
+                        <span className="truncate">ID: {order.id}</span>
+                      </div>
+                    </div>
+                    <Link
+                      href={`/order/${order.order_id}`}
+                      className="shrink-0"
+                    >
+                      <Button
+                        className="bg-[#79A396] hover:bg-[#688f83] text-white text-xs h-8 px-3 rounded-lg shadow-xs font-medium"
+                        size="sm"
+                      >
+                        Detail
+                      </Button>
+                    </Link>
                   </div>
-                  <Link href={`/order/${order.order_id}`}>
-                    <Button className="mt-2" size="sm">
-                      Detail
-                    </Button>
-                  </Link>
-                </div>
-              ))
+                );
+              })
             ) : (
-              <p>No active orders</p>
+              <div className="py-10 text-center text-sm text-muted-foreground flex flex-col items-center justify-center gap-2">
+                <p>Tidak ada pesanan aktif</p>
+              </div>
             )}
           </div>
         </Card>
