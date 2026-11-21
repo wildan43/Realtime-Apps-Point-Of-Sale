@@ -349,35 +349,37 @@ export default function Dashboard() {
               lastOrder.map((order) => {
                 const tableName =
                   (order.tables as unknown as { name: string })?.name ?? "-";
-                const timeStr = order.created_at
-                  ? new Intl.DateTimeFormat("id-ID", {
-                      hour: "2-digit",
-                      minute: "2-digit",
-                    }).format(new Date(order.created_at))
-                  : null;
 
                 return (
                   <div
                     key={order.id}
                     className="p-3.5 rounded-xl border border-border bg-card hover:bg-[#79A396]/5 hover:border-[#79A396]/50 transition-all duration-200 flex items-center justify-between gap-3 shadow-xs"
                   >
-                    <div className="min-w-0 flex-1">
-                      <div className="flex items-center gap-2 mb-1">
-                        <h3 className="font-semibold text-sm leading-tight text-foreground truncate">
-                          {order.customer_name}
-                        </h3>
-                        {timeStr && (
-                          <span className="text-[11px] text-muted-foreground shrink-0">
-                            • {timeStr}
-                          </span>
-                        )}
-                      </div>
-                      <div className="flex items-center gap-2 flex-wrap text-xs text-muted-foreground">
-                        <span className="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-medium bg-[#79A396]/15 text-[#4e746a] dark:text-[#9ec4b8]">
-                          Meja {tableName}
+                    <div className="min-w-0 flex-1 space-y-1 text-xs">
+                      <p className="truncate">
+                        <span className="text-muted-foreground font-medium">
+                          Order Id :{" "}
                         </span>
-                        <span className="truncate">ID: {order.id}</span>
-                      </div>
+                        <span className="text-muted-foreground font-medium">
+                          {order.order_id}
+                        </span>
+                      </p>
+                      <p className="truncate">
+                        <span className="text-muted-foreground font-medium">
+                          Nama :{" "}
+                        </span>
+                        <span className="text-muted-foreground font-medium">
+                          {order.customer_name}
+                        </span>
+                      </p>
+                      <p className="truncate">
+                        <span className="text-muted-foreground font-medium">
+                          Meja :{" "}
+                        </span>
+                        <span className="text-muted-foreground font-medium">
+                          {tableName}
+                        </span>
+                      </p>
                     </div>
                     <Link
                       href={`/order/${order.order_id}`}
