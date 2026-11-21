@@ -33,60 +33,72 @@ export default function FormUser<T extends FieldValues>({
   setPreview?: (preview: Preview) => void;
 }) {
   return (
-    <DialogContent className="sm:max-w-[425px]">
+    <DialogContent className="sm:max-w-[450px] max-h-[90vh]">
       <Form {...form}>
         <DialogHeader>
-          <DialogTitle>{type} User</DialogTitle>
+          <DialogTitle className="text-xl font-bold">{type} User</DialogTitle>
           <DialogDescription>
             {type === "Create"
-              ? "Register a new user"
-              : "Make changes user here"}
+              ? "Register a new user to the system"
+              : "Make changes to existing user data"}
           </DialogDescription>
         </DialogHeader>
         <form onSubmit={onSubmit} className="space-y-4">
-          <FormInput
-            form={form}
-            name={"name" as Path<T>}
-            label="Name"
-            placeholder="Insert your name"
-          />
-          {type === "Create" && (
+          <div className="space-y-4 max-h-[60vh] px-1 overflow-y-auto">
             <FormInput
               form={form}
-              name={"email" as Path<T>}
-              label="Email"
-              placeholder="Insert email here"
-              type="email"
+              name={"name" as Path<T>}
+              label="Name"
+              placeholder="Insert your name"
             />
-          )}
-          <FormImage
-            form={form}
-            name={"avatar_url" as Path<T>}
-            label="Avatar"
-            preview={preview}
-            setPreview={setPreview}
-          />
-          <FormSelect
-            form={form}
-            name={"role" as Path<T>}
-            label="Role"
-            selectItem={ROLE_LIST}
-          />
-          {type === "Create" && (
-            <FormInput
+            {type === "Create" && (
+              <FormInput
+                form={form}
+                name={"email" as Path<T>}
+                label="Email"
+                placeholder="Insert email here"
+                type="email"
+              />
+            )}
+            <FormImage
               form={form}
-              name={"password" as Path<T>}
-              label="Password"
-              placeholder="******"
-              type="password"
+              name={"avatar_url" as Path<T>}
+              label="Avatar"
+              preview={preview}
+              setPreview={setPreview}
             />
-          )}
-          <DialogFooter>
+            <FormSelect
+              form={form}
+              name={"role" as Path<T>}
+              label="Role"
+              selectItem={ROLE_LIST}
+            />
+            {type === "Create" && (
+              <FormInput
+                form={form}
+                name={"password" as Path<T>}
+                label="Password"
+                placeholder="••••••••"
+                type="password"
+              />
+            )}
+          </div>
+          <DialogFooter className="pt-3 gap-2 sm:gap-3">
             <DialogClose asChild>
-              <Button variant="outline">Cancel</Button>
+              <Button variant="outline" type="button" disabled={isLoading}>
+                Cancel
+              </Button>
             </DialogClose>
-            <Button type="submit">
-              {isLoading ? <Loader2 className="animate-spin" /> : type}
+            <Button
+              type="submit"
+              disabled={isLoading}
+              className="bg-[#79A396] hover:bg-[#688f83] text-white font-medium"
+            >
+              {isLoading ? (
+                <Loader2 className="size-4 animate-spin" />
+              ) : (
+                type
+              )}
             </Button>
           </DialogFooter>
         </form>

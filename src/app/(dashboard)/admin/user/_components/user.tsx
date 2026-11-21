@@ -9,13 +9,14 @@ import { HEADER_TABLE_USER } from "@/constants/user-constant";
 import useDataTable from "@/hooks/use-data-table";
 import { createClient } from "@/lib/supabase/client";
 import { useQuery } from "@tanstack/react-query";
-import { Pencil, Trash2 } from "lucide-react";
+import { Pencil, Plus, Trash2 } from "lucide-react";
 import { useMemo, useState } from "react";
 import { toast } from "sonner";
 import DialogCreateUser from "./dialog-create-user";
 import { Profile } from "@/types/auth";
 import DialogUpdateUser from "./dialog-update-user";
 import DialogDeleteUser from "./dialog-delete-user";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 
 export default function UserManagement() {
   const supabase = createClient();
@@ -66,6 +67,12 @@ export default function UserManagement() {
         user.id,
         user.name,
         user.role,
+        <Avatar key={`avatar-${user.id}`} className="size-8">
+          <AvatarImage src={user.avatar_url} alt={user.name || "User"} />
+          <AvatarFallback>
+            {user.name?.charAt(0)?.toUpperCase() || "U"}
+          </AvatarFallback>
+        </Avatar>,
         <DropdownAction
           menu={[
             {
@@ -120,7 +127,10 @@ export default function UserManagement() {
           />
           <Dialog>
             <DialogTrigger asChild>
-              <Button variant="outline">Create</Button>
+              <Button className="bg-[#79A396] hover:bg-[#688f83] text-white">
+                <Plus />
+                Create User
+              </Button>
             </DialogTrigger>
             <DialogCreateUser refetch={refetch} />
           </Dialog>
