@@ -1,7 +1,7 @@
 import UserManagement from "./_components/user";
 
 export const metadata = {
-  title: "WPU Cafe | User Management",
+  title: "DineFlow | User Management",
 };
 
 export default function UserManagementPage() {
