@@ -27,16 +27,18 @@ export default function FormTable<T extends FieldValues>({
   type: "Create" | "Update";
 }) {
   return (
-    <DialogContent className="sm:max-w-[425px] max-h-[90vh]">
+    <DialogContent className="sm:max-w-[450px] max-h-[90vh]">
       <Form {...form}>
         <DialogHeader>
-          <DialogTitle>{type} Table</DialogTitle>
+          <DialogTitle className="text-xl font-bold">{type} Table</DialogTitle>
           <DialogDescription>
-            {type === "Create" ? "Add a new table" : "Make changes table here"}
+            {type === "Create"
+              ? "Register a new table to the system"
+              : "Make changes to existing table data"}
           </DialogDescription>
         </DialogHeader>
         <form onSubmit={onSubmit} className="space-y-4">
-          <div className="space-y-4 max-h-[50vh] px-1 overflow-y-auto">
+          <div className="space-y-4 max-h-[60vh] px-1 overflow-y-auto">
             <FormInput
               form={form}
               name={"name" as Path<T>}
@@ -64,12 +66,22 @@ export default function FormTable<T extends FieldValues>({
               selectItem={STATUS_TABLE_LIST}
             />
           </div>
-          <DialogFooter>
+          <DialogFooter className="pt-3 gap-2 sm:gap-3">
             <DialogClose asChild>
-              <Button variant="outline">Cancel</Button>
+              <Button variant="outline" type="button" disabled={isLoading}>
+                Cancel
+              </Button>
             </DialogClose>
-            <Button type="submit">
-              {isLoading ? <Loader2 className="animate-spin" /> : type}
+            <Button
+              type="submit"
+              disabled={isLoading}
+              className="bg-[#79A396] hover:bg-[#688f83] text-white font-medium"
+            >
+              {isLoading ? (
+                <Loader2 className="size-4 animate-spin" />
+              ) : (
+                type
+              )}
             </Button>
           </DialogFooter>
         </form>

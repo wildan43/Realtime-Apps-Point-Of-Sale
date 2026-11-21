@@ -8,7 +8,7 @@ import { Input } from "@/components/ui/input";
 import useDataTable from "@/hooks/use-data-table";
 import { createClient } from "@/lib/supabase/client";
 import { useQuery } from "@tanstack/react-query";
-import { Pencil, Trash2 } from "lucide-react";
+import { Pencil, Plus, Trash2 } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";
@@ -166,9 +166,19 @@ export default function TableManagement() {
       <Tabs defaultValue="list">
         <div className="flex flex-col lg:flex-row mb-4 gap-2 justify-between w-full">
           <h1 className="text-2xl font-bold">Table Management</h1>
-          <TabsList>
-            <TabsTrigger value="list">Table List</TabsTrigger>
-            <TabsTrigger value="map">Table Map</TabsTrigger>
+          <TabsList className="bg-[#79A396]/15 border border-[#79A396]/20">
+            <TabsTrigger
+              value="list"
+              className="data-[state=active]:bg-[#79A396] data-[state=active]:text-white font-medium transition-all"
+            >
+              Table List
+            </TabsTrigger>
+            <TabsTrigger
+              value="map"
+              className="data-[state=active]:bg-[#79A396] data-[state=active]:text-white font-medium transition-all"
+            >
+              Table Map
+            </TabsTrigger>
           </TabsList>
         </div>
 
@@ -181,7 +191,10 @@ export default function TableManagement() {
             />
             <Dialog>
               <DialogTrigger asChild>
-                <Button variant="outline">Create</Button>
+                <Button className="bg-[#79A396] hover:bg-[#688f83] text-white">
+                  <Plus />
+                  Create Table
+                </Button>
               </DialogTrigger>
               <DialogCreateTable refetch={refetch} />
             </Dialog>
