@@ -8,7 +8,7 @@ import { Input } from "@/components/ui/input";
 import useDataTable from "@/hooks/use-data-table";
 import { createClientSupabase } from "@/lib/supabase/default";
 import { useQuery } from "@tanstack/react-query";
-import { Ban, Link2Icon, Package, ScrollText, Utensils } from "lucide-react";
+import { Ban, Link2Icon, Package, Plus, ScrollText, Utensils } from "lucide-react";
 import {
   startTransition,
   useActionState,
@@ -265,9 +265,19 @@ export default function OrderManagement() {
       <Tabs defaultValue="list">
         <div className="flex flex-col lg:flex-row mb-4 gap-2 justify-between w-full">
           <h1 className="text-2xl font-bold">Order Management</h1>
-          <TabsList>
-            <TabsTrigger value="list">Order List</TabsTrigger>
-            <TabsTrigger value="map">Table Map</TabsTrigger>
+          <TabsList className="bg-[#79A396]/15 border border-[#79A396]/20">
+            <TabsTrigger
+              value="list"
+              className="data-[state=active]:bg-[#79A396] data-[state=active]:text-white font-medium transition-all"
+            >
+              Order List
+            </TabsTrigger>
+            <TabsTrigger
+              value="map"
+              className="data-[state=active]:bg-[#79A396] data-[state=active]:text-white font-medium transition-all"
+            >
+              Table Map
+            </TabsTrigger>
           </TabsList>
         </div>
 
@@ -284,7 +294,10 @@ export default function OrderManagement() {
                 onOpenChange={setOpenCreateOrder}
               >
                 <DropdownMenuTrigger asChild>
-                  <Button variant="outline">Create</Button>
+                  <Button className="bg-[#79A396] hover:bg-[#688f83] text-white">
+                    <Plus />
+                    Create Order
+                  </Button>
                 </DropdownMenuTrigger>
                 <DropdownMenuContent>
                   <DropdownMenuLabel className="font-bold">

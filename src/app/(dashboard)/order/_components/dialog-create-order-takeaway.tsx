@@ -63,14 +63,18 @@ export default function DialogCreateOrderTakeaway({
   }, [createOrderState]);
 
   return (
-    <DialogContent className="sm:max-w-[425px] max-h-[90vh]">
+    <DialogContent className="sm:max-w-[450px] max-h-[90vh]">
       <Form {...form}>
         <DialogHeader>
-          <DialogTitle>Create Order Takeaway</DialogTitle>
-          <DialogDescription>Add a new order from customer</DialogDescription>
+          <DialogTitle className="text-xl font-bold">
+            Create Order Takeaway
+          </DialogTitle>
+          <DialogDescription>
+            Register a new takeaway order for customer
+          </DialogDescription>
         </DialogHeader>
         <form onSubmit={onSubmit} className="space-y-4">
-          <div className="space-y-4 max-h-[50vh] p-1 overflow-y-auto">
+          <div className="space-y-4 max-h-[60vh] px-1 overflow-y-auto">
             <FormInput
               form={form}
               name="customer_name"
@@ -78,13 +82,19 @@ export default function DialogCreateOrderTakeaway({
               placeholder="Insert customer name here"
             />
           </div>
-          <DialogFooter>
+          <DialogFooter className="pt-3 gap-2 sm:gap-3">
             <DialogClose asChild>
-              <Button variant="outline">Cancel</Button>
+              <Button variant="outline" type="button" disabled={isPendingCreateOrder}>
+                Cancel
+              </Button>
             </DialogClose>
-            <Button type="submit">
+            <Button
+              type="submit"
+              disabled={isPendingCreateOrder}
+              className="bg-[#79A396] hover:bg-[#688f83] text-white font-medium"
+            >
               {isPendingCreateOrder ? (
-                <Loader2 className="animate-spin" />
+                <Loader2 className="size-4 animate-spin" />
               ) : (
                 "Create"
               )}
