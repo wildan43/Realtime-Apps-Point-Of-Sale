@@ -1,6 +1,8 @@
 "use client";
 
-import { Coffee, EllipsisVertical, LogOut } from "lucide-react";
+import Image from "next/image";
+import Link from "next/link";
+import { EllipsisVertical, LogOut } from "lucide-react";
 import {
   Sidebar,
   SidebarContent,
@@ -38,49 +40,76 @@ export default function AppSidebar() {
   const pathname = usePathname();
   const profile = useAuthStore((state) => state.profile);
   useInitializeAuth();
+
   return (
     <Sidebar collapsible="icon">
-      <SidebarHeader>
+      <SidebarHeader className="p-3 group-data-[collapsible=icon]:p-2">
         <SidebarMenu>
-          <SidebarMenuItem>
-            <SidebarMenuButton size="lg" asChild>
-              <div className="font-semibold">
-                <div className="bg-teal-500 flex p-2 items-center justify-center rounded-md">
-                  <Coffee className="size-4" />
-                </div>
-                WPU Cafe
-              </div>
+          <SidebarMenuItem className="flex justify-center">
+            <SidebarMenuButton
+              size="lg"
+              asChild
+              className="h-auto py-2 px-1 hover:bg-transparent cursor-pointer group-data-[collapsible=icon]:size-8 group-data-[collapsible=icon]:p-0 group-data-[collapsible=icon]:flex group-data-[collapsible=icon]:items-center group-data-[collapsible=icon]:justify-center"
+            >
+              <Link
+                href="/"
+                className="flex items-center w-full group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:items-center"
+              >
+                <Image
+                  src="/image/logo-dineflow.png"
+                  alt="DineFlow Logo"
+                  width={220}
+                  height={60}
+                  priority
+                  className="h-9 w-auto max-w-[180px] object-contain group-data-[collapsible=icon]:hidden"
+                />
+                <Image
+                  src="/image/icon-mark-dineflow.png"
+                  alt="DineFlow"
+                  width={36}
+                  height={36}
+                  priority
+                  className="size-7 object-contain hidden group-data-[collapsible=icon]:block shrink-0"
+                />
+              </Link>
             </SidebarMenuButton>
           </SidebarMenuItem>
         </SidebarMenu>
       </SidebarHeader>
+
       <SidebarContent>
         <SidebarGroup>
           <SidebarGroupContent className="flex flex-col gap-2">
             <SidebarMenu>
               {profile?.role &&
                 SIDEBAR_MENU_LIST[profile.role as SidebarMenuKey]?.map(
-                  (item) => (
-                    <SidebarMenuItem key={item.title}>
-                      <SidebarMenuButton asChild tooltip={item.title}>
-                        <a
-                          href={item.url}
-                          className={cn("px-4 py-3 h-auto", {
-                            "bg-teal-500 text-white hover:bg-teal-500 hover:text-white":
-                              pathname === item.url,
-                          })}
-                        >
-                          {item.icon && <item.icon />}
-                          <span>{item.title}</span>
-                        </a>
-                      </SidebarMenuButton>
-                    </SidebarMenuItem>
-                  ),
+                  (item) => {
+                    const isActive = pathname === item.url;
+                    return (
+                      <SidebarMenuItem key={item.title}>
+                        <SidebarMenuButton asChild tooltip={item.title} isActive={isActive}>
+                          <Link
+                            href={item.url}
+                            className={cn(
+                              "px-4 py-3 h-auto rounded-xl font-medium transition-all",
+                              isActive
+                                ? "!bg-[#79A396] !text-white hover:!bg-[#79A396] hover:!text-white shadow-sm"
+                                : "text-foreground/80 hover:!bg-[#79A396]/10 hover:!text-[#79A396]"
+                            )}
+                          >
+                            {item.icon && <item.icon className="size-4.5 text-current shrink-0" />}
+                            <span>{item.title}</span>
+                          </Link>
+                        </SidebarMenuButton>
+                      </SidebarMenuItem>
+                    );
+                  }
                 )}
             </SidebarMenu>
           </SidebarGroupContent>
         </SidebarGroup>
       </SidebarContent>
+
       <SidebarFooter>
         <SidebarMenu>
           <SidebarMenuItem>
