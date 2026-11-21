@@ -18,7 +18,7 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { EllipsisVertical } from "lucide-react";
+import { EllipsisVertical, Plus } from "lucide-react";
 import { updateStatusOrderitem } from "../../actions";
 import { INITIAL_STATE_ACTION } from "@/constants/general-constant";
 import { useAuthStore } from "@/stores/auth-store";
@@ -212,7 +212,10 @@ export default function DetailOrder({ id }: { id: string }) {
         <h1 className="text-2xl font-bold">Detail Order</h1>
         {profile.role !== "kitchen" && order?.status === "process" && (
           <Link href={`/order/${id}/add`}>
-            <Button>Add Order Item</Button>
+            <Button className="bg-[#79A396] hover:bg-[#688f83] text-white">
+              <Plus />
+              Add Order Item
+            </Button>
           </Link>
         )}
         {order?.status === "settled" && (
