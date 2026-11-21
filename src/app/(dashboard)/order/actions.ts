@@ -94,7 +94,7 @@ export async function createOrderTakeaway(
 
   const supabase = await createClient();
 
-  const orderId = `WPUCAFE-${Date.now()}`;
+  const orderId = `DineFlow-${Date.now()}`;
 
   const { error } = await supabase.from("orders").insert({
     order_id: orderId,
