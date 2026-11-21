@@ -1,7 +1,13 @@
 "use client";
 
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 import { FILTER_MENU } from "@/constants/order-constant";
 import useDataTable from "@/hooks/use-data-table";
 import { createClient } from "@/lib/supabase/client";
@@ -15,6 +21,7 @@ import { Cart } from "@/types/order";
 import { Menu } from "@/validations/menu-validation";
 import { addOrderItem } from "../../../actions";
 import { INITIAL_STATE_ACTION } from "@/constants/general-constant";
+import { cn } from "@/lib/utils";
 
 export default function AddOrderItem({ id }: { id: string }) {
   const supabase = createClient();
@@ -139,27 +146,36 @@ export default function AddOrderItem({ id }: { id: string }) {
   };
 
   return (
-    <div className="flex flex-col lg:flex-row gap-4 w-full">
+    <div className="flex flex-col lg:flex-row gap-6 w-full">
       <div className="space-y-4 lg:w-2/3">
-        <div className="flex flex-col items-center justify-between gap-4 w-full lg:flex-row">
-          <div className="flex flex-col lg:flex-row items-center gap-4">
-            <h1 className="text-2xl font-bold">Menu</h1>
-            <div className="flex gap-2">
-              {FILTER_MENU.map((item) => (
-                <Button
-                  key={item.value}
-                  onClick={() => handleChangeFilter(item.value)}
-                  variant={currentFilter === item.value ? "default" : "outline"}
-                >
-                  {item.label}
-                </Button>
-              ))}
-            </div>
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 w-full">
+          <div>
+            <h1 className="text-2xl font-bold tracking-tight">Menu</h1>
+            <p className="text-sm text-muted-foreground">
+              Select items to add to order
+            </p>
           </div>
-          <Input
-            placeholder="Search..."
-            onChange={(e) => handleChangeSearch(e.target.value)}
-          />
+          <div className="w-full sm:w-56">
+            <Select
+              value={currentFilter || "all"}
+              onValueChange={(val) => handleChangeFilter(val === "all" ? "" : val)}
+            >
+              <SelectTrigger className="w-full rounded-xl bg-background border-border/70 hover:border-[#79A396] transition-colors focus:ring-[#79A396]">
+                <SelectValue placeholder="All Categories" />
+              </SelectTrigger>
+              <SelectContent className="rounded-xl">
+                {FILTER_MENU.map((item) => (
+                  <SelectItem
+                    key={item.value || "all"}
+                    value={item.value || "all"}
+                    className="cursor-pointer"
+                  >
+                    {item.label}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          </div>
         </div>
         {isLoadingMenu && !menus ? (
           <LoadingCardMenu />
@@ -175,7 +191,9 @@ export default function AddOrderItem({ id }: { id: string }) {
           </div>
         )}
         {!isLoadingMenu && menus?.data?.length === 0 && (
-          <div className="text-center w-full">Menu not found</div>
+          <div className="text-center py-12 text-muted-foreground border border-dashed rounded-2xl">
+            Menu not found
+          </div>
         )}
       </div>
       <div className="lg:w-1/3">

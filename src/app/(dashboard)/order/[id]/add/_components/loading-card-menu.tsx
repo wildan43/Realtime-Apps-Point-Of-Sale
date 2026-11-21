@@ -7,16 +7,21 @@ export default function LoadingCardMenu() {
       {Array.from({ length: 6 }).map((_, index) => (
         <Card
           key={`skeleton-menu-${index}`}
-          className="w-full h-fit border shadow-sm p-0 gap-0"
+          className="w-full border border-border/60 shadow-sm rounded-2xl overflow-hidden p-0 gap-0 flex flex-col justify-between bg-card"
         >
-          <Skeleton className="w-full aspect-square" />
-          <CardContent className="px-4 py-2 space-y-2">
-            <Skeleton className="w-1/2 h-5" />
-            <Skeleton className="w-full h-5" />
+          <CardContent className="p-0">
+            <Skeleton className="w-full h-44 rounded-none" />
+            <div className="px-4 py-3 space-y-2">
+              <Skeleton className="w-3/4 h-5 rounded-md" />
+              <Skeleton className="w-full h-3 rounded-md" />
+              <Skeleton className="w-2/3 h-3 rounded-md" />
+            </div>
           </CardContent>
-          <CardFooter className="p-4 flex gap-4 justify-between items-center">
-            <Skeleton className="w-3/4 h-5" />
-            <Skeleton className="w-1/4 h-5" />
+          <CardFooter className="px-4 py-3 flex justify-between items-center border-t border-border/40 bg-muted/15">
+            <div className="space-y-1">
+              <Skeleton className="w-20 h-5 rounded-md" />
+            </div>
+            <Skeleton className="size-9 rounded-xl" />
           </CardFooter>
         </Card>
       ))}

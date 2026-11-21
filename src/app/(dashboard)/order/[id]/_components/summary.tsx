@@ -26,6 +26,7 @@ export default function Summary({
   };
   orderMenu:
     | {
+        id?: string;
         menus: Menu;
         quantity: number;
         status: string;
@@ -140,7 +141,7 @@ export default function Summary({
               <div className="space-y-2 max-h-48 overflow-y-auto pr-1 divide-y divide-border/40">
                 {orderMenu.map((item, index) => (
                   <div
-                    key={`item-${item.menus?.id || index}`}
+                    key={item.id ? `order-item-${item.id}` : `order-item-${index}`}
                     className="flex justify-between items-start pt-2 first:pt-0 text-sm"
                   >
                     <div className="flex flex-col">
