@@ -8,7 +8,7 @@ import { Input } from "@/components/ui/input";
 import useDataTable from "@/hooks/use-data-table";
 import { createClient } from "@/lib/supabase/client";
 import { useQuery } from "@tanstack/react-query";
-import { Pencil, Trash2 } from "lucide-react";
+import { Pencil, Plus, Trash2 } from "lucide-react";
 import { useMemo, useState } from "react";
 import { toast } from "sonner";
 import { Menu } from "@/validations/menu-validation";
@@ -72,16 +72,16 @@ export default function MenuManagement() {
     return (menus?.data || []).map((menu: Menu, index) => {
       return [
         currentLimit * (currentPage - 1) + index + 1,
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-3">
           <Image
             src={menu.image_url as string}
             alt={menu.name}
-            width={40}
-            height={40}
+            width={56}
+            height={56}
             unoptimized
-            className="rounded"
+            className="rounded-lg object-cover size-14 shrink-0"
           />
-          {menu.name}
+          <span className="font-medium">{menu.name}</span>
         </div>,
         menu.category,
         <div>
@@ -149,12 +149,15 @@ export default function MenuManagement() {
         <h1 className="text-2xl font-bold">Menu Management</h1>
         <div className="flex gap-2">
           <Input
-            placeholder="Search by name or category"
+            placeholder="Search..."
             onChange={(e) => handleChangeSearch(e.target.value)}
           />
           <Dialog>
             <DialogTrigger asChild>
-              <Button variant="outline">Create</Button>
+              <Button className="bg-[#79A396] hover:bg-[#688f83] text-white">
+                <Plus />
+                Create Menu
+              </Button>
             </DialogTrigger>
             <DialogCreateMenu refetch={refetch} />
           </Dialog>
