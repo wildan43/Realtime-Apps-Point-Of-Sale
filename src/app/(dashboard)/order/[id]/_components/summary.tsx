@@ -222,7 +222,7 @@ export default function Summary({
               </Button>
               {!isAllServed && orderMenu && orderMenu.length > 0 && (
                 <p className="text-xs text-amber-600 dark:text-amber-400 text-center font-medium">
-                  Pastikan semua menu berstatus &lsquo;served&rsquo; untuk melakukan pembayaran.
+                  Please ensure all items are &lsquo;served&rsquo; before proceeding to payment.
                 </p>
               )}
             </div>

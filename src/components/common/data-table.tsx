@@ -127,10 +127,10 @@ export default function DataTable({
                         <Inbox className="size-5" />
                       </div>
                       <p className="text-sm font-medium text-foreground">
-                        Tidak ada data ditemukan
+                        No data found
                       </p>
                       <p className="text-xs text-muted-foreground">
-                        Data belum tersedia atau coba sesuaikan kata kunci pencarian
+                        No data available or try adjusting your search keyword
                       </p>
                     </div>
                   </TableCell>

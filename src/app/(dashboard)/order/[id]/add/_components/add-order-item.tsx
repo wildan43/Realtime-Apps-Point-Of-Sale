@@ -151,9 +151,6 @@ export default function AddOrderItem({ id }: { id: string }) {
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 w-full">
           <div>
             <h1 className="text-2xl font-bold tracking-tight">Menu</h1>
-            <p className="text-sm text-muted-foreground">
-              Select items to add to order
-            </p>
           </div>
           <div className="w-full sm:w-56">
             <Select
