@@ -62,9 +62,9 @@ export default function Login() {
 
   useEffect(() => {
     if (loginState?.status === "error") {
-      toast.error("Login Gagal", {
+      toast.error("Login Failed", {
         description:
-          loginState.errors?._form?.[0] || "Email atau kata sandi tidak sesuai",
+          loginState.errors?._form?.[0] || "Invalid email or password",
       });
       startTransition(() => {
         loginAction(null);
@@ -74,17 +74,13 @@ export default function Login() {
 
   return (
     <div className="min-h-screen w-full grid grid-cols-1 lg:grid-cols-2 selection:bg-[#79A396] selection:text-white">
-      {/* Sisi Kiri: Background Hijau/Teal #79A396 dengan Ilustrasi POS & Sparkles */}
       <div className="hidden lg:flex flex-col justify-center items-center bg-gradient-to-br from-[#79A396] via-[#6f988c] to-[#598074] p-10 xl:p-14 text-white relative overflow-hidden select-none">
-        {/* Sparkle Stars dekoratif */}
         <SparkleStar className="absolute top-1/4 left-14 size-12 text-white/90 drop-shadow-md animate-pulse" />
         <SparkleStar className="absolute top-[35%] left-24 size-6 text-white/70" />
         <SparkleStar className="absolute bottom-16 right-20 size-10 text-white/80 animate-pulse" />
         <SparkleStar className="absolute top-16 right-24 size-7 text-white/60" />
 
-        {/* Center: Showcase Ilustrasi POS */}
         <div className="relative z-10 flex flex-col items-center justify-center w-full max-w-lg">
-          {/* Ambient Glow di bawah monitor */}
           <div className="absolute -bottom-6 w-3/4 h-20 bg-white/30 blur-2xl rounded-full pointer-events-none" />
 
           <Image
@@ -98,16 +94,12 @@ export default function Login() {
         </div>
       </div>
 
-      {/* Sisi Kanan: Form Login */}
       <div className="flex flex-col justify-between min-h-screen p-6 sm:p-10 lg:p-12 xl:p-16 bg-background">
-        {/* Top Bar: Tombol Toggle Tema */}
         <div className="flex justify-end w-full">
           <DarkModeToggle />
         </div>
 
-        {/* Form Container dengan Logo DineFlow di atas kartu form */}
         <div className="w-full max-w-sm mx-auto my-auto space-y-6">
-          {/* Logo DineFlow di atas form login */}
           <div className="flex justify-center">
             <Image
               src="/image/logo-dineflow.png"
@@ -122,10 +114,10 @@ export default function Login() {
           <Card className="rounded-2xl border-border/60 shadow-xl shadow-black/5 dark:shadow-none bg-card/90 backdrop-blur-sm">
             <CardHeader className="text-center pb-4">
               <CardTitle className="text-2xl font-bold tracking-tight text-foreground">
-                Selamat Datang
+                Welcome Back
               </CardTitle>
               <CardDescription className="text-sm text-muted-foreground">
-                Masuk untuk mengakses semua fitur
+                Sign in to access your account
               </CardDescription>
             </CardHeader>
             <CardContent>
@@ -135,13 +127,13 @@ export default function Login() {
                     form={form}
                     name="email"
                     label="Email"
-                    placeholder="Masukkan email di sini"
+                    placeholder="Enter your email"
                     type="email"
                   />
                   <FormInput
                     form={form}
                     name="password"
-                    label="Kata Sandi"
+                    label="Password"
                     placeholder="••••••••"
                     type="password"
                   />
@@ -153,11 +145,11 @@ export default function Login() {
                     {isPendingLogin ? (
                       <>
                         <Loader2 className="size-4 animate-spin" />
-                        <span>Memproses...</span>
+                        <span>Signing in...</span>
                       </>
                     ) : (
                       <>
-                        <span>Masuk</span>
+                        <span>Sign In</span>
                         <LogIn className="size-4" />
                       </>
                     )}
@@ -168,7 +160,6 @@ export default function Login() {
           </Card>
         </div>
 
-        {/* Footer */}
         <div className="text-center text-xs text-muted-foreground pt-6">
           <p>DineFlow Realtime Point of Sales © {new Date().getFullYear()}</p>
         </div>

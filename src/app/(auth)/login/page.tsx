@@ -1,7 +1,7 @@
 import Login from "./_components/login";
 
 export const metadata = {
-  title: "Manajemen Kasir | Login",
+  title: "DineFlow | Login",
 };
 
 export default function LoginPage() {
