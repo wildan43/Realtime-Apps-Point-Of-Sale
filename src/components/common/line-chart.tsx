@@ -50,7 +50,7 @@ export default function LineCharts({
         <Area
           type="monotone"
           dataKey="total"
-          name="Transaksi"
+          name="Transactions"
           stroke="#79A396"
           strokeWidth={2.5}
           fill="url(#chartGradient)"

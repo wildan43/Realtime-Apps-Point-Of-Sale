@@ -86,7 +86,7 @@ export default function Dashboard() {
       });
 
       return weeklyTotals.map((total, index) => ({
-        name: `Minggu ${index + 1}`,
+        name: `Week ${index + 1}`,
         total,
       }));
     },
@@ -100,7 +100,7 @@ export default function Dashboard() {
   );
   const months = Array.from({ length: 12 }, (_, index) => ({
     value: index + 1,
-    label: new Intl.DateTimeFormat("id-ID", { month: "long" }).format(
+    label: new Intl.DateTimeFormat("en-US", { month: "long" }).format(
       new Date(2000, index, 1),
     ),
   }));
@@ -201,7 +201,7 @@ export default function Dashboard() {
           <div className="absolute top-0 right-0 -mt-6 -mr-6 w-28 h-28 rounded-full bg-white/10 blur-xl pointer-events-none" />
           <CardHeader>
             <CardDescription className="font-medium text-white/90">
-              Total Pendapatan
+              Total Revenue
             </CardDescription>
             <CardTitle className="text-3xl font-bold text-white">
               {convertIDR(revenue?.totalRevenueThisMonth ?? 0)}
@@ -209,46 +209,46 @@ export default function Dashboard() {
           </CardHeader>
           <CardFooter>
             <div className="text-white/80 text-sm">
-              *Pendapatan bulan ini
+              *Revenue this month
             </div>
           </CardFooter>
         </Card>
         <Card>
           <CardHeader>
-            <CardDescription>Rata-rata Pendapatan</CardDescription>
+            <CardDescription>Average Revenue</CardDescription>
             <CardTitle className="text-3xl font-bold">
               {convertIDR(revenue?.averageRevenueThisMonth ?? 0)}
             </CardTitle>
           </CardHeader>
           <CardFooter>
             <div className="text-muted-foreground text-sm">
-              *Rata-rata per hari
+              *Average per day
             </div>
           </CardFooter>
         </Card>
         <Card>
           <CardHeader>
-            <CardDescription>Total Pesanan</CardDescription>
+            <CardDescription>Total Orders</CardDescription>
             <CardTitle className="text-3xl font-bold">
               {totalOrder ?? 0}
             </CardTitle>
           </CardHeader>
           <CardFooter>
             <div className="text-muted-foreground text-sm">
-              *Pesanan selesai bulan ini
+              *Order settled this month
             </div>
           </CardFooter>
         </Card>
         <Card>
           <CardHeader>
-            <CardDescription>Tingkat Pertumbuhan</CardDescription>
+            <CardDescription>Growth Rate</CardDescription>
             <CardTitle className="text-3xl font-bold">
               {revenue?.growthRate ?? 0}%
             </CardTitle>
           </CardHeader>
           <CardFooter>
             <div className="text-muted-foreground text-sm">
-              *Dibandingkan bulan lalu
+              *Compared to last month
             </div>
           </CardFooter>
         </Card>
@@ -257,9 +257,9 @@ export default function Dashboard() {
         <Card className="w-full lg:w-2/3">
           <CardHeader className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <div>
-              <CardTitle>Transaksi per Minggu</CardTitle>
+              <CardTitle>Transactions per Week</CardTitle>
               <CardDescription>
-                Jumlah transaksi selesai per minggu untuk bulan yang dipilih
+                Number of settled transactions per week for the selected month
               </CardDescription>
             </div>
             <div className="flex gap-3">
@@ -268,7 +268,7 @@ export default function Dashboard() {
                   id="transaction-month-label"
                   className="text-xs text-muted-foreground"
                 >
-                  Bulan
+                  Month
                 </span>
                 <Select
                   value={selectedMonth.toString()}
@@ -297,7 +297,7 @@ export default function Dashboard() {
                   id="transaction-year-label"
                   className="text-xs text-muted-foreground"
                 >
-                  Tahun
+                  Year
                 </span>
                 <Select
                   value={selectedYear.toString()}
@@ -323,7 +323,7 @@ export default function Dashboard() {
           <div className="w-full h-64 p-6">
             {firstOrderYearError || ordersError ? (
               <p role="alert" className="text-sm text-destructive">
-                Gagal memuat data transaksi.
+                Failed to load transaction data.
               </p>
             ) : (
               <LineCharts data={orders} />
@@ -333,14 +333,14 @@ export default function Dashboard() {
         <Card className="w-full lg:w-1/3 flex flex-col">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-3">
             <div>
-              <CardTitle className="text-lg font-bold">Pesanan Aktif</CardTitle>
+              <CardTitle className="text-lg font-bold">Active Orders</CardTitle>
               <CardDescription className="text-xs mt-0.5">
-                Semua pesanan yang sedang diproses
+                All orders currently in progress
               </CardDescription>
             </div>
             {lastOrder && lastOrder.length > 0 && (
               <span className="px-2.5 py-0.5 text-xs font-semibold rounded-full bg-[#79A396]/15 text-[#52776d] dark:text-[#9ec4b8] border border-[#79A396]/20">
-                {lastOrder.length} pesanan
+                {lastOrder.length} {lastOrder.length === 1 ? "order" : "orders"}
               </span>
             )}
           </CardHeader>
@@ -358,7 +358,7 @@ export default function Dashboard() {
                     <div className="min-w-0 flex-1 space-y-1 text-xs">
                       <p className="truncate">
                         <span className="text-muted-foreground font-medium">
-                          Order Id :{" "}
+                          Order ID :{" "}
                         </span>
                         <span className="text-muted-foreground font-medium">
                           {order.order_id}
@@ -366,7 +366,7 @@ export default function Dashboard() {
                       </p>
                       <p className="truncate">
                         <span className="text-muted-foreground font-medium">
-                          Nama :{" "}
+                          Customer :{" "}
                         </span>
                         <span className="text-muted-foreground font-medium">
                           {order.customer_name}
@@ -374,7 +374,7 @@ export default function Dashboard() {
                       </p>
                       <p className="truncate">
                         <span className="text-muted-foreground font-medium">
-                          Meja :{" "}
+                          Table :{" "}
                         </span>
                         <span className="text-muted-foreground font-medium">
                           {tableName}
@@ -397,7 +397,7 @@ export default function Dashboard() {
               })
             ) : (
               <div className="py-10 text-center text-sm text-muted-foreground flex flex-col items-center justify-center gap-2">
-                <p>Tidak ada pesanan aktif</p>
+                <p>No active orders</p>
               </div>
             )}
           </div>
