@@ -1,7 +1,7 @@
 import Success from "./_components/success";
 
 export const metadata = {
-  title: "WPU Cafe | Payment Success",
+  title: "DineFLow | Payment Success",
 };
 
 export default function SuccessPage() {
